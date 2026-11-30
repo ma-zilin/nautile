@@ -1,40 +1,62 @@
-# Nautile
+<p align="center">
+  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" width="112" height="112" alt="Nautile app icon">
+</p>
 
-Nautile is a personal planning, time-tracking and review app for Android. It keeps todos, schedules, time logs and AI-assisted conversation in one local data model, so a day can be planned, recorded and reviewed without switching between several tools.
+<h1 align="center">Nautile</h1>
 
-The app is intentionally small and focused. It does not run a language model locally; AI chat uses the user's own DeepSeek API key, stored in Android Keystore. The repository is the clean open-source source tree; course reports, verification archives and process evidence are not part of it.
+<p align="center">
+  <a href="https://github.com/ma-zilin/nautile/releases/latest"><strong>Download APK</strong></a> ·
+  <a href="#features">Features</a> ·
+  <a href="#build-from-source">Build from source</a>
+</p>
+
+<p align="center">Requires Android 12 or newer (API 31+)</p>
+
+<p align="center">
+  <img src="docs/screenshots/tasks.png" width="220" alt="Nautile task list showing priorities and due dates">
+  <img src="docs/screenshots/schedule.png" width="220" alt="Nautile schedule showing events on a daily timeline">
+  <img src="docs/screenshots/time-log.png" width="220" alt="Nautile time log showing recorded activities by category">
+</p>
 
 ## Features
 
-- **Todo**: GTD lists, projects, priorities, due dates, tags, search, swipe actions and bottom-sheet editing.
-- **Schedule**: day, three-day and week views, tag filtering, date strip, create/edit/delete.
-- **Time log**: parallel timers, manual backfill, day/month/year/custom statistics.
-- **AI chat**: streaming DeepSeek replies, stop generation, local conversation history.
-- **Settings**: default page, predictive back, tag and category management, AI key and permissions.
+- **Tasks** — Organize tasks into GTD lists and projects. Set priorities and due dates, add tags, and find tasks through search.
+- **Schedule** — Plan and edit events in day, three-day, and week views. Browse dates and filter events by tag.
+- **Time tracking** — Run multiple timers, add time entries manually, and review totals by category for a day, week, month, year, or custom date range.
 
-## Build
+## Getting started
 
-Requirements: JDK 17, Android SDK with compileSdk 37, Gradle wrapper 9.6.0.
+1. Open the [latest release](https://github.com/ma-zilin/nautile/releases/latest).
+2. Under **Assets**, download the `.apk` file and open it on your Android device to install.
+
+The release also includes `SHA256SUMS` for verifying the download.
+
+## AI assistant
+
+To use the optional AI assistant, open **Settings → DeepSeek Key** and enter your own DeepSeek API key.
+
+Ask the assistant to find, create, edit, or delete tasks and scheduled events. Changes follow the permissions you set in the app. When a change requires confirmation, Nautile shows you the proposed action before applying it.
+
+Nautile stores tasks, schedules, time logs, and chat history on your device. When you use the assistant, Nautile sends your message and the conversation context needed for the request to DeepSeek. If the assistant looks up tasks or events, relevant results may also be sent to DeepSeek. Your API key is encrypted on the device using a key protected by Android Keystore.
+
+## Build from source
+
+Install JDK 17 and Android SDK Platform 37. The repository includes the Gradle Wrapper.
 
 ```bash
 ./gradlew assembleDebug
+```
+
+The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. To install it on a device connected through ADB, run:
+
+```bash
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-A release build reads signing properties from outside the repository; when absent, the release variant is skipped. The app requires Android 12 (API 31) or later.
+## Feedback
 
-## Configuration
-
-Open **Settings → DeepSeek Key** in the app and enter your own API key. Do not commit real keys. Room schemas are under `app/schemas/`; database migrations are explicit and covered by tests.
-
-## Repository layout
-
-```text
-app/        Android application and tests
-gradle/     Gradle wrapper
-scripts/    Static checks and verification helpers
-```
+Report bugs or suggest improvements in [GitHub Issues](https://github.com/ma-zilin/nautile/issues). For bug reports, include your Nautile version, Android version, and steps to reproduce the issue.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+Nautile is released under the [MIT License](LICENSE).
