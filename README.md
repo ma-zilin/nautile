@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="app/src/main/res/mipmap-xxxhdpi/ic_launcher_round.png" width="112" height="112" alt="Nautile app icon">
+  <img src="docs/app-icon.png" width="112" height="112" alt="Nautile app icon">
 </p>
 
 <h1 align="center">Nautile</h1>
