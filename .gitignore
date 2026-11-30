@@ -1,0 +1,55 @@
+
+# 密钥与本地配置
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+*.pem
+*.key
+
+# 开发环境与缓存
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+node_modules/
+
+# 工作副本、技能备份与隔离演练
+.worktrees/
+worktrees/
+.trae/skill-backups/
+.trae/skill-validation/
+.trae/.skill-install.lock
+
+# 各角色的计划与方案草案（本地保留，不提交）
+.plans/
+
+# 未整理、未脱敏的原始证据
+证据材料/待整理/
+证据材料/原始截图/
+
+# 仅供课程报告使用的内部证据
+/证据材料/课程报告内部资料/
+/证据材料/精选截图/
+/证据材料/证据索引_精选.md
+/.trae/documents/证据整理改为阶段精选方案.md
+
+# 含真实姓名与学号的课程样例，不入公开仓库
+materials/
+
+# Android / Gradle 构建产物与本地配置
+.gradle/
+build/
+*.apk
+*.aab
+.kotlin/
+.idea/
+.vscode/
+*.iml
+captures/
+.cxx/
+local.properties
+keystore.properties
+*.jks
+*.keystore
