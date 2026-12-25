@@ -665,9 +665,9 @@ fun TodoScreen(
                 .align(Alignment.BottomEnd)
                 .padding(16.dp)
                 .testTag("add_task"),
-            shape = CircleShape,
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            shape = MaterialTheme.shapes.large,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_add),

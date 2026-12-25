@@ -147,9 +147,9 @@ fun ScheduleScreen(
                 .align(Alignment.BottomEnd)
                 .padding(NautileSpacing.space4)
                 .testTag("add_schedule"),
-            shape = CircleShape,
-            containerColor = MaterialTheme.colorScheme.primary,
-            contentColor = MaterialTheme.colorScheme.onPrimary,
+            shape = MaterialTheme.shapes.large,
+            containerColor = MaterialTheme.colorScheme.primaryContainer,
+            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
         ) {
             Icon(
                 painter = painterResource(R.drawable.ic_add),
