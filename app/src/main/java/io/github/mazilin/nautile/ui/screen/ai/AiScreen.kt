@@ -473,7 +473,7 @@ private fun AiEmptyState(
         verticalArrangement = Arrangement.Center,
     ) {
         NautileEmptyState(
-            title = if (keyMissing) "尚未配置 DeepSeek Key" else "开始和 AI 对话",
+            title = if (keyMissing) "尚未配置 AI Key" else "开始和 AI 对话",
             description = if (keyMissing) {
                 "在设置中配置后即可开始对话。\n$AI_SCOPE_EXPLANATION"
             } else {
@@ -502,7 +502,7 @@ private fun AiKeyMissingBanner(onOpenSettings: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(
-            text = "尚未配置 DeepSeek Key，无法发送",
+            text = "尚未配置 AI Key，无法发送",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.error,
             modifier = Modifier.weight(1f),

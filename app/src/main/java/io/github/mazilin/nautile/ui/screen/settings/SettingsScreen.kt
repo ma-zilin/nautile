@@ -102,8 +102,8 @@ fun SettingsScreen(
             }
             SettingsSection(title = "AI", testTag = "settings_group_ai") {
                 NautileSettingsRow(
-                    title = "DeepSeek Key",
-                    subtitle = if (aiSettings.keyConfigured) "已保存" else "未配置",
+                    title = "AI 供应商与 Key",
+                    subtitle = "${aiSettings.activeProvider.name} · ${if (aiSettings.keyConfigured) "已保存" else "未配置"}",
                     onClick = onOpenDeepSeekKey,
                     leading = {
                         Icon(painterResource(R.drawable.ic_key), contentDescription = null)
