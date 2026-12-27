@@ -53,6 +53,8 @@ The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`. To in
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for verification and release instructions.
+
 ## Feedback
 
 Report bugs or suggest improvements in [GitHub Issues](https://github.com/ma-zilin/nautile/issues). For bug reports, include your Nautile version, Android version, and steps to reproduce the issue.
