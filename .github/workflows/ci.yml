@@ -49,7 +49,7 @@ jobs:
       - name: Run Android verification
         env:
           VERIFY_CONNECTED: '0'
-        run: exit 1 # Temporary failure for the branch protection check.
+        run: bash scripts/verify.sh ci
 
       - name: Upload verification results
         if: ${{ always() }}
