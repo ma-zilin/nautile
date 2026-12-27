@@ -1,0 +1,28 @@
+name: Bug report
+description: Report a reproducible problem in Nautile.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Nautile version
+      placeholder: v0.1.0
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device model and Android version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the steps, what you expected, and what happened.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Additional details
+      description: If you attach logs or screenshots, remove API keys and private data first.
