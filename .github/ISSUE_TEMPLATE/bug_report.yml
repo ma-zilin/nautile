@@ -1,6 +1,9 @@
 name: Bug report
 description: Report a reproducible problem in Nautile.
 body:
+  - type: markdown
+    attributes:
+      value: For a suspected security vulnerability, follow the [security policy](https://github.com/ma-zilin/nautile/security/policy) to report it privately.
   - type: input
     id: version
     attributes:
