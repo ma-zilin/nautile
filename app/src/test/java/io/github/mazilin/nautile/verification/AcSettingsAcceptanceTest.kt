@@ -11,7 +11,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -89,7 +91,7 @@ class AcSettingsAcceptanceTest {
     fun AC_N_21_predictive_back_setting_survives_recreation() = runTest {
         repository.setDefaultPage(AppPage.AI)
         repository.setPredictiveBackEnabled(false)
-        scope.cancel()
+        scope.coroutineContext.job.cancelAndJoin()
 
         val secondScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         try {
