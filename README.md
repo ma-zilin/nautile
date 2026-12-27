@@ -61,4 +61,6 @@ Report bugs or suggest improvements in [GitHub Issues](https://github.com/ma-zil
 
 ## License
 
-Nautile is released under the [MIT License](LICENSE).
+Nautile's source is available under the [MIT + No Claude License (MITNC-1.0)](LICENSE). Third-party components retain their respective licenses.
+
+Version `v0.1.0` was published under the [MIT License](https://github.com/ma-zilin/nautile/blob/v0.1.0/LICENSE).
