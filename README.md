@@ -59,6 +59,8 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for verification and release instructions
 
 Report bugs or suggest improvements in [GitHub Issues](https://github.com/ma-zilin/nautile/issues). For bug reports, include your Nautile version, Android version, and steps to reproduce the issue.
 
+Use the [security policy](SECURITY.md) to report a suspected vulnerability privately. See the [code of conduct](CODE_OF_CONDUCT.md) for community expectations and how to report behavior concerns.
+
 ## License
 
 Nautile's source is available under the [MIT + No Claude License (MITNC-1.0)](LICENSE). Third-party components retain their respective licenses.

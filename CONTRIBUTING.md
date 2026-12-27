@@ -1,6 +1,12 @@
 # Contributing to Nautile
 
-Open a pull request targeting `main` and describe the change, verification results, and any effect on existing data or upgrades. For UI changes, include screenshots or a recording when they help reviewers verify the behavior.
+## Make a contribution
+
+1. Search [GitHub Issues](https://github.com/ma-zilin/nautile/issues) for an existing discussion. For a substantial feature or architecture change, open an issue to discuss the scope before writing the patch.
+2. Fork the repository and create a branch from `main` in your fork. Keep the contribution focused and run the checks below.
+3. Open a pull request against `ma-zilin/nautile:main`. Describe the change, link any related issue, and report which checks passed or are still pending. Explain any effect on existing data or upgrades. For UI changes, include screenshots or a recording when they help show the behavior.
+
+Use the [security policy](SECURITY.md) to report suspected vulnerabilities privately. The [code of conduct](CODE_OF_CONDUCT.md) describes expected behavior and where to report a concern.
 
 ## Run the checks
 

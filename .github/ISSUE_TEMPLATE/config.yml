@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability privately
+    url: https://github.com/ma-zilin/nautile/security/policy
+    about: Follow the security policy to report a vulnerability through GitHub Security Advisories.
+  - name: Report a community conduct concern
+    url: https://github.com/ma-zilin/nautile/blob/main/CODE_OF_CONDUCT.md#report-a-concern
+    about: Find out how to report abusive behavior through GitHub.
