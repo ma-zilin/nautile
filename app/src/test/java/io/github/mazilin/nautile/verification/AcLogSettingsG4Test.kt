@@ -13,7 +13,9 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.job
 import kotlinx.coroutines.test.runTest
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -62,7 +64,7 @@ class AcLogSettingsG4Test {
     fun G4_timer_and_view_mode_persist_across_recreation() = runTest {
         repository.setTimerMode(TimerMode.SINGLE)
         repository.setScheduleViewMode(ScheduleViewMode.WEEK)
-        scope.cancel()
+        scope.coroutineContext.job.cancelAndJoin()
 
         val secondScope = CoroutineScope(Dispatchers.IO + SupervisorJob())
         try {
