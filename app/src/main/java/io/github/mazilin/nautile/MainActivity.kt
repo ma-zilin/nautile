@@ -165,6 +165,7 @@ class MainActivity : ComponentActivity() {
                                     keyCommands = container.aiKeyCommands,
                                     // 清除会话改经协调器：流式中先停止并等待终态写入，再删除。
                                     coordinator = container.aiChatCoordinator,
+                                    providerRepository = container.aiProviderRepository,
                                 )
                             }
                         }
@@ -752,6 +753,11 @@ class MainActivity : ComponentActivity() {
                                     onBack = { container.navigationCoordinator.back() },
                                     onSaveKey = aiSettingsViewModel::saveKey,
                                     onClearKey = aiSettingsViewModel::clearKey,
+                                    onSelectProvider = aiSettingsViewModel::selectProvider,
+                                    onSaveProviderConfig = aiSettingsViewModel::saveProviderConfig,
+                                    onResetBuiltInProvider = aiSettingsViewModel::resetBuiltInProvider,
+                                    onAddCustomProvider = aiSettingsViewModel::addCustomProvider,
+                                    onDeleteCustomProvider = aiSettingsViewModel::deleteCustomProvider,
                                 )
                             }
                         },

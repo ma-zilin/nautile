@@ -8,6 +8,7 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import androidx.room.Room
 import io.github.mazilin.nautile.data.ai.AiTagStatisticsPort
 import io.github.mazilin.nautile.data.ai.RoomAiBusinessPort
+import io.github.mazilin.nautile.data.datastore.DataStoreAiProviderRepository
 import io.github.mazilin.nautile.data.datastore.DataStoreSettingsRepository
 import io.github.mazilin.nautile.data.db.COURSE_TAG_CREATE_CALLBACK
 import io.github.mazilin.nautile.data.db.MIGRATION_1_2
@@ -34,6 +35,7 @@ import io.github.mazilin.nautile.domain.port.AiGateway
 import io.github.mazilin.nautile.domain.port.Clock
 import io.github.mazilin.nautile.domain.port.SecretStore
 import io.github.mazilin.nautile.domain.repository.AiConversationRepository
+import io.github.mazilin.nautile.domain.repository.AiProviderRepository
 import io.github.mazilin.nautile.domain.repository.ProjectRepository
 import io.github.mazilin.nautile.domain.repository.ScheduleRepository
 import io.github.mazilin.nautile.domain.repository.SettingsRepository
@@ -55,9 +57,11 @@ import io.github.mazilin.nautile.interaction.NavigationCoordinator
 import io.github.mazilin.nautile.interaction.OverlayBackStack
 import io.github.mazilin.nautile.platform.clock.SystemClock
 import io.github.mazilin.nautile.platform.keystore.AndroidKeystoreSecretStore
-import io.github.mazilin.nautile.platform.network.DeepSeekAiGateway
+import io.github.mazilin.nautile.platform.network.AnthropicRequestJson
 import io.github.mazilin.nautile.platform.network.DeepSeekRequestJson
+import io.github.mazilin.nautile.platform.network.OpenAiRequestJson
 import io.github.mazilin.nautile.platform.network.PrivateFileAiDiagnostics
+import io.github.mazilin.nautile.platform.network.UniversalAiGateway
 import io.github.mazilin.nautile.domain.ai.AiDiagnostics
 import io.github.mazilin.nautile.domain.ai.AiRequestBudget
 import kotlinx.coroutines.CoroutineScope
@@ -117,13 +121,21 @@ class AppContainer(context: Context) {
     val timeLogCommands = TimeLogCommands(timeLogRepository, timeCategoryRepository, clock)
     val timeCategoryCommands = TimeCategoryCommands(timeCategoryRepository, clock)
 
-    // AI Key 存 Android Keystore；业务工具与现有手动入口共享 Room 和业务规则。
+    // AI 供应商配置存 DataStore；API Key 存 Android Keystore；业务工具与现有手动入口共享 Room。
+    val aiProviderRepository: AiProviderRepository = DataStoreAiProviderRepository(dataStore)
     private val secretStore: SecretStore = AndroidKeystoreSecretStore(appContext)
-    val aiKeyCommands = AiKeyCommands(secretStore)
+    val aiKeyCommands = AiKeyCommands(
+        secretStore = secretStore,
+        activeProviderId = { aiProviderRepository.currentActiveProvider().id },
+    )
     private val aiDiagnostics = if (appContext.packageName == "io.github.mazilin.nautile.aiharness") {
         PrivateFileAiDiagnostics(appContext)
     } else AiDiagnostics.None
-    val aiGateway: AiGateway = DeepSeekAiGateway(secretStore, diagnostics = aiDiagnostics)
+    val aiGateway: AiGateway = UniversalAiGateway(
+        secretStore = secretStore,
+        activeProvider = aiProviderRepository::currentActiveProvider,
+        diagnostics = aiDiagnostics,
+    )
     val aiConversationRepository: AiConversationRepository =
         RoomAiConversationRepository(database)
 
@@ -137,7 +149,17 @@ class AppContainer(context: Context) {
         scope = aiScope,
         business = AiTagStatisticsPort(RoomAiBusinessPort(database, clock), TaskTagStatistics(taskTagRepository, clock)),
         personal = LocalAiPersonalStore(dataStore, database.aiMemoryDao()),
-        requestBudget = AiRequestBudget(DeepSeekRequestJson::wireBytes, aiDiagnostics),
+        requestBudget = AiRequestBudget(
+            wireBytes = { request ->
+                // 按不同协议的最大序列化体积保守估算，确保无论切换哪家供应商都不超限。
+                maxOf(
+                    DeepSeekRequestJson.wireBytes(request),
+                    OpenAiRequestJson.wireBytes(request, "default-model"),
+                    AnthropicRequestJson.wireBytes(request, "default-model"),
+                )
+            },
+            diagnostics = aiDiagnostics,
+        ),
         diagnostics = aiDiagnostics,
     )
 

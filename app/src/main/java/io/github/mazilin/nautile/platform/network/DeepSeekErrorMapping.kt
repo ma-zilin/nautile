@@ -30,9 +30,11 @@ internal fun mapChatRejection(status: Int, body: String): AiError {
     } catch (_: JSONException) {
         null
     } ?: return fallback
+    val message = detail.opt("message") as? String
     return if (detail.opt("code") == "context_length_exceeded" ||
         detail.opt("type") == "context_length_exceeded" ||
-        (detail.opt("message") as? String)?.let(::isContextLengthMessage) == true
+        message?.let(::isContextLengthMessage) == true ||
+        (message != null && message.contains("prompt is too long", ignoreCase = true))
     ) AiError.ContextTooLong else fallback
 }
 
