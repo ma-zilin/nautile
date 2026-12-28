@@ -60,6 +60,7 @@ fun NautileButton(
             onClick = onClick,
             modifier = modifier,
             enabled = interactive,
+            shape = CircleShape,
             content = { label() },
         )
 
@@ -67,6 +68,7 @@ fun NautileButton(
             onClick = onClick,
             modifier = modifier,
             enabled = interactive,
+            shape = CircleShape,
             content = { label() },
         )
 
@@ -74,6 +76,7 @@ fun NautileButton(
             onClick = onClick,
             modifier = modifier,
             enabled = interactive,
+            shape = CircleShape,
             content = { label() },
         )
 
@@ -81,6 +84,7 @@ fun NautileButton(
             onClick = onClick,
             modifier = modifier,
             enabled = interactive,
+            shape = CircleShape,
             content = { label() },
         )
     }

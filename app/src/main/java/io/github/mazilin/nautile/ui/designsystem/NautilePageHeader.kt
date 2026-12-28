@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,7 +33,7 @@ import java.util.Locale
  *   存在 48dp 左侧图标按钮时自动使用 `start = 4.dp`（图标视觉左缘同样对齐 16dp）；
  * - 标题使用 `headlineSmall` + `heading()` 语义；副标题使用 `titleSmall`/`onSurfaceVariant`；
  * - 支持标题右侧紧邻槽位 [titleTrailing]（如 `NautileCalendarViewMenu`）与可展开区 [expandedContent]；
- * - 底部统一绘制 1dp `outlineVariant` 分隔线，滚动不叠加阴影（COL-06）。
+ * - 底部移除硬分割线，改用与页面统一的纯净表面层级（MD3E 风格），滚动不叠加阴影（COL-06）。
  */
 @Composable
 fun NautilePageHeader(
@@ -109,10 +108,6 @@ fun NautilePageHeader(
             if (expandedContent != null) {
                 expandedContent()
             }
-            HorizontalDivider(
-                thickness = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
-            )
         }
     }
 }

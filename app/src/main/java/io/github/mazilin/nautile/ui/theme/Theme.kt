@@ -17,37 +17,52 @@ import androidx.compose.ui.unit.sp
  */
 
 /**
- * 形状只使用 Material3 公开五档（设计 §3.1）；20/32/48dp 内部档位不使用（SHP-05）。
- * Full 圆角不是公开档位，由组件按 §3.2 用 CircleShape 表达，不在此处写死字面量。
+ * Material 3 Expressive (MD3E) 形状层级：
+ * 使用更柔和饱满的五档圆角表达层级区分；全圆角按钮与芯片由组件直接用 CircleShape 表达。
  */
 private val NautileShapes = Shapes(
-    extraSmall = RoundedCornerShape(4.dp),
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
+    extraSmall = RoundedCornerShape(8.dp),
+    small = RoundedCornerShape(12.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp),
     extraLarge = RoundedCornerShape(28.dp),
 )
 
 /**
- * 字体层级按设计 §2.1 的 token 与字号/行高/字重复核（TYP-01、TYP-04）。
- * 其余未列出的层级保留 Material3 默认值。
+ * Material 3 Expressive (MD3E) 字体层级：
+ * 强化标题与标签字重对比（headline/title/label 更具表达力），正文保持舒适易读。
  */
 private val NautileTypography = Typography().let { base ->
     base.copy(
+        headlineMedium = base.headlineMedium.copy(
+            fontSize = 28.sp,
+            lineHeight = 36.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = (-0.25).sp,
+        ),
         headlineSmall = base.headlineSmall.copy(
             fontSize = 24.sp,
             lineHeight = 32.sp,
-            fontWeight = FontWeight.Normal,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.sp,
         ),
-        titleSmall = base.titleSmall.copy(
-            fontSize = 14.sp,
-            lineHeight = 20.sp,
-            fontWeight = FontWeight.Medium,
+        titleLarge = base.titleLarge.copy(
+            fontSize = 22.sp,
+            lineHeight = 28.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.sp,
         ),
         titleMedium = base.titleMedium.copy(
             fontSize = 16.sp,
             lineHeight = 24.sp,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.1.sp,
+        ),
+        titleSmall = base.titleSmall.copy(
+            fontSize = 14.sp,
+            lineHeight = 20.sp,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.1.sp,
         ),
         bodyLarge = base.bodyLarge.copy(
             fontSize = 16.sp,
@@ -67,24 +82,27 @@ private val NautileTypography = Typography().let { base ->
         labelLarge = base.labelLarge.copy(
             fontSize = 14.sp,
             lineHeight = 20.sp,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.1.sp,
         ),
         labelMedium = base.labelMedium.copy(
             fontSize = 12.sp,
             lineHeight = 16.sp,
-            fontWeight = FontWeight.Medium,
+            fontWeight = FontWeight.SemiBold,
+            letterSpacing = 0.25.sp,
         ),
         labelSmall = base.labelSmall.copy(
             fontSize = 11.sp,
             lineHeight = 16.sp,
             fontWeight = FontWeight.Medium,
+            letterSpacing = 0.3.sp,
         ),
     )
 }
 
 /**
  * 根主题：唯一读取系统深浅色的位置（COL-02、NO-14）。
- * 不传自定义 motionScheme（MOT-02），动效统一引用 NautileMotion 的命名 spec。
+ * 统一提供 MD3E 配色角色、排版层级与圆润形状系统，动效统一引用 NautileMotion。
  */
 @Composable
 fun NautileTheme(

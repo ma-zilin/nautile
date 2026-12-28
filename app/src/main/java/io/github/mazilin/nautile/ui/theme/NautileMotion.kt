@@ -35,10 +35,10 @@ object NautileMotion {
         easing = FastOutSlowInEasing,
     )
 
-    /** M3 Expressive 专用 spring，仅用于设计 §5.3 的三处（MOT-04）。 */
+    /** M3 Expressive 专用弹性 spring：轻快响应并保留细腻回弹质感。 */
     val Expressive: SpringSpec<Float> = spring(
-        stiffness = 380f,
-        dampingRatio = 0.75f,
+        stiffness = 500f,
+        dampingRatio = 0.68f,
     )
 
     /** 边界拉动未超阈值时的回弹：250ms，无过冲（MOT-11）。 */

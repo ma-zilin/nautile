@@ -212,9 +212,9 @@ fun LogScreen(
             FloatingActionButton(
                 onClick = onOpenAction,
                 modifier = Modifier.align(Alignment.BottomEnd).padding(NautileSpacing.space4).testTag("add_log"),
-                shape = CircleShape,
-                containerColor = MaterialTheme.colorScheme.primary,
-                contentColor = MaterialTheme.colorScheme.onPrimary,
+                shape = MaterialTheme.shapes.large,
+                containerColor = MaterialTheme.colorScheme.primaryContainer,
+                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
             ) { Icon(painterResource(R.drawable.ic_add), "添加日志") }
         }
     }

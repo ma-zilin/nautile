@@ -13,14 +13,21 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.RectangleShape
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.contentDescription
@@ -80,7 +87,8 @@ fun NautileSettingsScaffold(
  * 设置页统一列表行（DS-06；最小高 56dp、水平 16dp、垂直 12dp）。
  *
  * 支持前导图标槽 [leading]、主标题 [title]、可选副标题 [subtitle]、可选尾部摘要 [trailingSummary]、
- * 可选跳转箭头 [showChevron] 以及自定义尾部交互槽 [trailing]（如 Switch、徽标或删除图标按钮）。
+ * 可选跳转箭头 [showChevron]、自定义尾部交互槽 [trailing]（如 Switch、徽标或删除图标按钮），
+ * 以及 MD3E 分组卡片样式参数 [shape] 与 [containerColor]。
  */
 @Composable
 fun NautileSettingsRow(
@@ -96,46 +104,31 @@ fun NautileSettingsRow(
     showDivider: Boolean = false,
     rowContentDescription: String? = null,
     testTag: String? = null,
+    shape: Shape = RectangleShape,
+    containerColor: Color = Color.Transparent,
 ) {
     val mergeWholeRow = trailing == null
     Column(modifier = modifier.fillMaxWidth()) {
-        Row(
+        Surface(
             modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = SETTINGS_ROW_MIN_HEIGHT)
-                .then(
-                    if (onClick != null) {
-                        Modifier.clickable(enabled = enabled, onClick = onClick)
-                    } else {
-                        Modifier
-                    },
-                )
-                .then(
-                    if (mergeWholeRow) {
-                        Modifier.semantics(mergeDescendants = true) {
-                            if (rowContentDescription != null) {
-                                contentDescription = rowContentDescription
-                            }
-                        }
-                    } else {
-                        Modifier
-                    },
-                )
-                .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
-                .padding(
-                    start = NautileSpacing.space4,
-                    end = if (trailing != null) NautileSpacing.space2 else NautileSpacing.space4,
-                    top = NautileSpacing.space3,
-                    bottom = NautileSpacing.space3,
-                ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NautileSpacing.space2),
+                .clip(shape),
+            shape = shape,
+            color = containerColor,
         ) {
             Row(
                 modifier = Modifier
-                    .weight(1f)
+                    .fillMaxWidth()
+                    .heightIn(min = SETTINGS_ROW_MIN_HEIGHT)
                     .then(
-                        if (!mergeWholeRow) {
+                        if (onClick != null) {
+                            Modifier.clickable(enabled = enabled, onClick = onClick)
+                        } else {
+                            Modifier
+                        },
+                    )
+                    .then(
+                        if (mergeWholeRow) {
                             Modifier.semantics(mergeDescendants = true) {
                                 if (rowContentDescription != null) {
                                     contentDescription = rowContentDescription
@@ -144,64 +137,113 @@ fun NautileSettingsRow(
                         } else {
                             Modifier
                         },
+                    )
+                    .then(if (testTag != null) Modifier.testTag(testTag) else Modifier)
+                    .padding(
+                        start = NautileSpacing.space4,
+                        end = if (trailing != null) NautileSpacing.space3 else NautileSpacing.space4,
+                        top = NautileSpacing.space3,
+                        bottom = NautileSpacing.space3,
                     ),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(NautileSpacing.space3),
+                horizontalArrangement = Arrangement.spacedBy(NautileSpacing.space2),
             ) {
-                if (leading != null) {
-                    leading()
-                }
-                Column(
-                    modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(2.dp),
+                Row(
+                    modifier = Modifier
+                        .weight(1f)
+                        .then(
+                            if (!mergeWholeRow) {
+                                Modifier.semantics(mergeDescendants = true) {
+                                    if (rowContentDescription != null) {
+                                        contentDescription = rowContentDescription
+                                    }
+                                }
+                            } else {
+                                Modifier
+                            },
+                        ),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(NautileSpacing.space3),
                 ) {
-                    Text(
-                        text = title,
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                    if (subtitle != null) {
+                    if (leading != null) {
+                        CompositionLocalProvider(
+                            LocalContentColor provides MaterialTheme.colorScheme.onSurfaceVariant,
+                        ) {
+                            Row(
+                                modifier = Modifier.size(24.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.Center,
+                                content = leading,
+                            )
+                        }
+                    }
+                    Column(
+                        modifier = Modifier.weight(1f),
+                        verticalArrangement = Arrangement.spacedBy(2.dp),
+                    ) {
                         Text(
-                            text = subtitle,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = title,
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = MaterialTheme.colorScheme.onSurface,
                             maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                        if (subtitle != null) {
+                            Text(
+                                text = subtitle,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                    if (trailingSummary != null) {
+                        Text(
+                            text = trailingSummary,
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
-                if (trailingSummary != null) {
-                    Text(
-                        text = trailingSummary,
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
+                if (trailing != null) {
+                    trailing()
+                }
+                if (showChevron) {
+                    Spacer(modifier = Modifier.width(NautileSpacing.space1))
+                    Icon(
+                        painter = painterResource(R.drawable.ic_chevron_right),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(24.dp),
                     )
                 }
-            }
-            if (trailing != null) {
-                trailing()
-            }
-            if (showChevron) {
-                Spacer(modifier = Modifier.width(NautileSpacing.space1))
-                Icon(
-                    painter = painterResource(R.drawable.ic_chevron_right),
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.size(24.dp),
-                )
             }
         }
         if (showDivider) {
             HorizontalDivider(
-                modifier = Modifier.padding(start = NautileSpacing.space4),
-                thickness = 1.dp,
-                color = MaterialTheme.colorScheme.outlineVariant,
+                modifier = Modifier.padding(start = NautileSpacing.space4, end = NautileSpacing.space4),
+                thickness = 0.5.dp,
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
             )
         }
+    }
+}
+
+/**
+ * 计算 MD3E 分组列表卡片中第 [index] 项（共 [count] 项）的分段圆角形状。
+ * 首末项使用 20dp 外圆角，中间邻接处使用 4dp 内圆角。
+ */
+fun settingsGroupItemShape(index: Int, count: Int): Shape {
+    val outer = 20.dp
+    val inner = 4.dp
+    return when {
+        count <= 1 -> RoundedCornerShape(outer)
+        index == 0 -> RoundedCornerShape(topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner)
+        index == count - 1 -> RoundedCornerShape(topStart = inner, topEnd = inner, bottomStart = outer, bottomEnd = outer)
+        else -> RoundedCornerShape(inner)
     }
 }
 
