@@ -2,7 +2,7 @@
 // 按官方 AGP 9 说明，用 buildscript classpath 把 KGP 升级到与 libs.versions.toml 的 kotlin 一致。
 buildscript {
     dependencies {
-        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.21")
+        classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.5.0")
     }
 }
 
