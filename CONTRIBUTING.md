@@ -27,7 +27,8 @@ The [v0.1.0 release](https://github.com/ma-zilin/nautile/releases/tag/v0.1.0) es
 1. Update `versionName` and increment `versionCode` through a pull request. Use the resulting `main` commit once `CI Gate` passes.
 2. From a clean checkout of that commit, run `./gradlew :app:assembleRelease` with the existing local signing setup in `~/.config/nautile/keystore.properties`.
 3. Verify the APK signature with `apksigner verify --print-certs`. Check that the signing certificate matches the previous release and that the package ID, build number, and version match the intended update.
-4. Name the artifact `Nautile-v<VERSION>.apk` and generate `SHA256SUMS` from that file. Use a `v<VERSION>` tag pointing to the exact commit. Attach both files to a draft GitHub Release and record the commit and changes in the release notes. Publish after checking the assets and any applicable device or upgrade results.
+4. Name the artifact `Nautile-v<VERSION>.apk` and generate `SHA256SUMS` from that file. Use a `v<VERSION>` tag pointing to the exact commit. Attach both files to a draft GitHub Release and record the commit and changes in the release notes.
+5. Before publishing, verify that the draft's tag targets the tested commit, its APK has the checked signature and version, and `sha256sum -c SHA256SUMS` succeeds for the APK. Record any applicable device or upgrade results. Immutable Releases locks the tag and assets on publication. Publish corrections as a new version with a higher `versionCode`.
 
 ## Major rewrites
 
